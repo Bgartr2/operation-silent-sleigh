@@ -64,10 +64,41 @@ layout_mode = 2
 text = "Quit"
 
 [node name="DossierMdfScreen" type="VBoxContainer" parent="ScreenMargin" unique_id=638641674]
+visible = false
 layout_mode = 2
+
+[node name="SortieHeaderLabel" type="Label" parent="ScreenMargin/DossierMdfScreen" unique_id=198234101]
+layout_mode = 2
+text = "Night 1 Sortie"
+
+[node name="LaunchButton" type="Button" parent="ScreenMargin/DossierMdfScreen" unique_id=830308051]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Upload MDF & Launch Sleigh"
 
 [node name="SortieScreen" type="VBoxContainer" parent="ScreenMargin" unique_id=486539545]
+visible = false
 layout_mode = 2
 
-[node name="DebriefScreen" type="VBoxContainer" parent="ScreenMargin" unique_id=957666622]
+[node name="FinishSimButton" type="Button" parent="ScreenMargin/SortieScreen" unique_id=774829104]
 layout_mode = 2
+size_flags_horizontal = 0
+text = "View Debrief"
+
+[node name="DebriefScreen" type="VBoxContainer" parent="ScreenMargin" unique_id=957666622]
+visible = false
+layout_mode = 2
+
+[node name="DebriefSummaryLabel" type="Label" parent="ScreenMargin/DebriefScreen" unique_id=551290431]
+layout_mode = 2
+text = "Sortie Debrief"
+
+[node name="NextOrRetryButton" type="Button" parent="ScreenMargin/DebriefScreen" unique_id=662849102]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Next Night"
+
+[node name="BackToTitleButton" type="Button" parent="ScreenMargin/DebriefScreen" unique_id=339182745]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back to Title"
