@@ -11,6 +11,7 @@
   <ItemGroup>
     <None Include="assets\Icons\icon.svg" />
     <None Include="assets\Icons\icon.svg.import" />
+    <None Include="README.md" />
     <None Include="scenes\DossierMdfView.tscn" />
     <None Include="scenes\Main.tscn" />
     <None Include="scenes\SortieMap.tscn" />

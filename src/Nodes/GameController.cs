@@ -16,7 +16,7 @@ public partial class GameController : Node
 
     public override void _Ready()
     {
-        StartNewCampaign();
+        // Wait for Main to trigger StartNewCampaign() from the TitleScreen StartButton.
     }
 
     public void StartNewCampaign()
