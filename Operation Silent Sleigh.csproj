@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>OperationSilentSleigh</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="assets\Audio\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\Icons\icon.svg" />
+    <None Include="assets\Icons\icon.svg.import" />
+    <None Include="scenes\DossierMdfView.tscn" />
+    <None Include="scenes\Main.tscn" />
+    <None Include="scenes\SortieMap.tscn" />
+  </ItemGroup>
+</Project>
