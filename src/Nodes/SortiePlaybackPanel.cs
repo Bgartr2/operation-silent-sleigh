@@ -27,8 +27,11 @@ public partial class SortiePlaybackPanel : VBoxContainer
 
     private sealed partial class RadarStripCanvas : Control
     {
+        public Texture2D? SleighTexture { get; set; }
+        public Texture2D? RadarTexture { get; set; }
         public IReadOnlyList<ThreatEmitter> Threats { get; set; } = [];
         public int ActiveThreatIndex { get; set; } = -1;
+        public int ResolvedCount { get; set; }
         public IReadOnlyList<ThreatEngagementReport> Engagements { get; set; } = [];
         public int DropZoneCount { get; set; }
         public float Progress { get; set; }
@@ -44,8 +47,8 @@ public partial class SortiePlaybackPanel : VBoxContainer
             DrawRect(new Rect2(Vector2.Zero, size), new Color(0.22f, 0.35f, 0.48f), filled: false, width: 1.5f);
 
             float midY = size.Y * 0.55f;
-            float leftX = 36f;
-            float rightX = Math.Max(leftX + 40f, size.X - 36f);
+            float leftX = 44f;
+            float rightX = Math.Max(leftX + 40f, size.X - 44f);
 
             // Flight corridor line
             DrawLine(new Vector2(leftX, midY), new Vector2(rightX, midY), new Color(0.30f, 0.48f, 0.62f, 0.6f), 2f);
@@ -55,7 +58,7 @@ public partial class SortiePlaybackPanel : VBoxContainer
             {
                 float t = DropZoneCount == 1 ? 0.5f : (float)(d + 1) / (DropZoneCount + 1);
                 float dx = Mathf.Lerp(leftX, rightX, t);
-                DrawCircle(new Vector2(dx, midY + 24f), 6f, new Color(0.25f, 0.82f, 0.48f));
+                DrawCircle(new Vector2(dx, midY + 28f), 6f, new Color(0.25f, 0.82f, 0.48f));
             }
 
             // Threat emitter nodes
@@ -64,35 +67,56 @@ public partial class SortiePlaybackPanel : VBoxContainer
             {
                 var threat = Threats[i];
                 float t = count == 1 ? 0.5f : (float)i / Math.Max(1, count - 1);
-                float tx = Mathf.Lerp(leftX + 24f, rightX - 24f, t);
-                float ty = (i % 2 == 0) ? midY - 34f : midY + 38f;
+                float tx = Mathf.Lerp(leftX + 28f, rightX - 28f, t);
+                float ty = (i % 2 == 0) ? midY - 36f : midY + 38f;
+                var center = new Vector2(tx, ty);
 
-                Color color = threat.IsDecoyOrLowPriority
-                    ? new Color(0.65f, 0.65f, 0.70f)
-                    : new Color(0.95f, 0.52f, 0.20f);
+                Color tint = threat.IsDecoyOrLowPriority
+                    ? new Color(0.65f, 0.70f, 0.78f)
+                    : new Color(1.0f, 0.78f, 0.45f);
 
-                if (i < Engagements.Count)
+                if (i < ResolvedCount && i < Engagements.Count)
                 {
-                    color = Engagements[i].Outcome switch
+                    tint = Engagements[i].Outcome switch
                     {
-                        EngagementOutcome.JamEffective => new Color(0.25f, 0.85f, 0.55f),
-                        EngagementOutcome.MarginalBurnThrough => new Color(0.95f, 0.80f, 0.25f),
-                        _ => new Color(0.95f, 0.28f, 0.32f)
+                        EngagementOutcome.JamEffective => new Color(0.35f, 0.95f, 0.65f),
+                        EngagementOutcome.MarginalBurnThrough => new Color(1.0f, 0.88f, 0.35f),
+                        _ => new Color(1.0f, 0.35f, 0.38f)
                     };
                 }
 
-                float radius = (i == ActiveThreatIndex) ? 10f : 7f;
-                DrawCircle(new Vector2(tx, ty), radius, color);
                 if (i == ActiveThreatIndex)
                 {
-                    DrawArc(new Vector2(tx, ty), 16f, 0f, Mathf.Tau, 24, new Color(0.95f, 0.90f, 0.35f), 2f);
+                    DrawArc(center, 22f, 0f, Mathf.Tau, 28, new Color(0.95f, 0.90f, 0.35f), 2f);
+                }
+
+                if (RadarTexture is not null)
+                {
+                    float iconSize = (i == ActiveThreatIndex) ? 34f : 28f;
+                    var rect = new Rect2(center - new Vector2(iconSize * 0.5f, iconSize * 0.5f), new Vector2(iconSize, iconSize));
+                    DrawTextureRect(RadarTexture, rect, tile: false, modulate: tint);
+                }
+                else
+                {
+                    DrawCircle(center, (i == ActiveThreatIndex) ? 10f : 7f, tint);
                 }
             }
 
             // Sleigh marker
             float sleighX = Mathf.Lerp(leftX, rightX, Mathf.Clamp(Progress, 0f, 1f));
-            Color sleighColor = SleighSurvived ? new Color(0.95f, 0.95f, 1.0f) : new Color(0.90f, 0.25f, 0.25f);
-            DrawCircle(new Vector2(sleighX, midY), 8f, sleighColor);
+            var sleighCenter = new Vector2(sleighX, midY);
+            Color sleighTint = SleighSurvived ? Colors.White : new Color(1.0f, 0.35f, 0.35f);
+
+            if (SleighTexture is not null)
+            {
+                const float sleighSize = 38f;
+                var sleighRect = new Rect2(sleighCenter - new Vector2(sleighSize * 0.5f, sleighSize * 0.5f), new Vector2(sleighSize, sleighSize));
+                DrawTextureRect(SleighTexture, sleighRect, tile: false, modulate: sleighTint);
+            }
+            else
+            {
+                DrawCircle(sleighCenter, 8f, sleighTint);
+            }
         }
     }
 
@@ -105,9 +129,16 @@ public partial class SortiePlaybackPanel : VBoxContainer
 
         _canvas = new RadarStripCanvas
         {
-            CustomMinimumSize = new Vector2(0, 125),
+            CustomMinimumSize = new Vector2(0, 145),
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
         };
+
+        if (ResourceLoader.Exists("res://assets/Icons/sleigh_jammer_icon.png"))
+            _canvas.SleighTexture = GD.Load<Texture2D>("res://assets/Icons/sleigh_jammer_icon.png");
+
+        if (ResourceLoader.Exists("res://assets/Icons/radar_emitter_icon.png"))
+            _canvas.RadarTexture = GD.Load<Texture2D>("res://assets/Icons/radar_emitter_icon.png");
+
         AddChild(_canvas);
 
         _currentEngagementLabel = new Label { Text = "" };
@@ -138,7 +169,7 @@ public partial class SortiePlaybackPanel : VBoxContainer
         _sleighSurvived = result.SleighSurvived;
 
         _nextIndex = 0;
-        _elapsed = StepIntervalSeconds; // Trigger first step immediately
+        _elapsed = StepIntervalSeconds;
         _running = true;
 
         _statusLabel.Text = $"Executing {dossier.Title} — {dossier.DropZones.Count} Drop Zones";
@@ -146,7 +177,8 @@ public partial class SortiePlaybackPanel : VBoxContainer
         _logView.Clear();
 
         _canvas.Threats = _threats;
-        _canvas.Engagements = [];
+        _canvas.Engagements = _engagements;
+        _canvas.ResolvedCount = 0;
         _canvas.ActiveThreatIndex = -1;
         _canvas.DropZoneCount = _dropZoneCount;
         _canvas.Progress = 0f;
@@ -183,7 +215,7 @@ public partial class SortiePlaybackPanel : VBoxContainer
 
         var report = _engagements[_nextIndex];
         _canvas.ActiveThreatIndex = _nextIndex;
-        _canvas.Engagements = _engagements;
+        _canvas.ResolvedCount = _nextIndex + 1;
         _canvas.SleighSurvived = _sleighSurvived || _nextIndex < _engagements.Count - 1;
         _canvas.Progress = (float)(_nextIndex + 1) / Math.Max(1, _engagements.Count);
         _canvas.QueueRedraw();
@@ -214,6 +246,7 @@ public partial class SortiePlaybackPanel : VBoxContainer
 
         _running = false;
         _nextIndex = 0;
+        _canvas.ResolvedCount = _engagements.Count;
         _canvas.Progress = 1f;
         _canvas.SleighSurvived = _sleighSurvived;
         _canvas.QueueRedraw();

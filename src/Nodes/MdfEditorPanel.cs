@@ -9,6 +9,8 @@ public partial class MdfEditorPanel : VBoxContainer
 {
     private readonly List<SlotRowControls> _slotRows = [];
 
+    private Texture2D? _radarIcon;
+    private Texture2D? _sleighIcon;
     private Label _budgetLabel = null!;
     private Label _statusLabel = null!;
     private VBoxContainer _threatListBox = null!;
@@ -21,6 +23,7 @@ public partial class MdfEditorPanel : VBoxContainer
     private sealed class SlotRowControls
     {
         public required MdfSlotConfig Config { get; init; }
+        public required TextureRect ActiveBadge { get; init; }
         public required OptionButton TechniqueDropdown { get; init; }
         public required OptionButton BandDropdown { get; init; }
         public required OptionButton TargetDropdown { get; init; }
@@ -32,6 +35,12 @@ public partial class MdfEditorPanel : VBoxContainer
     public override void _Ready()
     {
         AddThemeConstantOverride("separation", 10);
+
+        if (ResourceLoader.Exists("res://assets/Icons/radar_emitter_icon.png"))
+            _radarIcon = GD.Load<Texture2D>("res://assets/Icons/radar_emitter_icon.png");
+
+        if (ResourceLoader.Exists("res://assets/Icons/sleigh_jammer_icon.png"))
+            _sleighIcon = GD.Load<Texture2D>("res://assets/Icons/sleigh_jammer_icon.png");
 
         var threatHeader = new Label { Text = "Intel Dossier — Detected Emitters & Drop Zones" };
         AddChild(threatHeader);
@@ -74,16 +83,35 @@ public partial class MdfEditorPanel : VBoxContainer
 
         foreach (var threat in _dossier.Threats)
         {
+            var row = new HBoxContainer();
+            row.AddThemeConstantOverride("separation", 8);
+
+            if (_radarIcon is not null)
+            {
+                var iconRect = new TextureRect
+                {
+                    Texture = _radarIcon,
+                    CustomMinimumSize = new Vector2(24, 24),
+                    ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                    Modulate = threat.IsDecoyOrLowPriority
+                        ? new Color(0.65f, 0.70f, 0.78f)
+                        : new Color(1.0f, 1.0f, 1.0f)
+                };
+                row.AddChild(iconRect);
+            }
+
             string flags = threat.IsDecoyOrLowPriority
                 ? " [LOW-PRIORITY / DECOY]"
                 : threat.IsIntelUncertain
                     ? " [UNCERTAIN INTEL]"
                     : $" [LETHALITY {threat.Lethality}/5]";
 
-            var row = new Label
+            var label = new Label
             {
-                Text = $"• {threat.Id}: {threat.Name} — {threat.Band} ({threat.FrequencyGhz:0.00} GHz), Mode: {threat.Mode}{flags}"
+                Text = $"{threat.Id}: {threat.Name} — {threat.Band} ({threat.FrequencyGhz:0.00} GHz), Mode: {threat.Mode}{flags}"
             };
+            row.AddChild(label);
             _threatListBox.AddChild(row);
         }
 
@@ -109,6 +137,16 @@ public partial class MdfEditorPanel : VBoxContainer
             {
                 var row = new HBoxContainer();
                 row.AddThemeConstantOverride("separation", 8);
+
+                var activeBadge = new TextureRect
+                {
+                    Texture = _sleighIcon,
+                    CustomMinimumSize = new Vector2(24, 24),
+                    ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                    Modulate = slot.IsActive ? Colors.White : new Color(1f, 1f, 1f, 0.25f)
+                };
+                row.AddChild(activeBadge);
 
                 var slotLabel = new Label
                 {
@@ -181,6 +219,7 @@ public partial class MdfEditorPanel : VBoxContainer
                 _slotRows.Add(new SlotRowControls
                 {
                     Config = slot,
+                    ActiveBadge = activeBadge,
                     TechniqueDropdown = techDropdown,
                     BandDropdown = bandDropdown,
                     TargetDropdown = targetDropdown,
@@ -213,6 +252,7 @@ public partial class MdfEditorPanel : VBoxContainer
                 ? _dossier.Threats[targetIdx].Id
                 : null;
 
+            controls.ActiveBadge.Modulate = slot.IsActive ? Colors.White : new Color(1f, 1f, 1f, 0.25f);
             controls.PowerValueLabel.Text = string.Format(CultureInfo.InvariantCulture, "{0,2} W", slot.PowerWatts);
             controls.CostLabel.Text = $"({slot.MemoryMbCost} MB)";
         }

@@ -5,6 +5,7 @@ namespace JammerInc.Game;
 public partial class Main : Control
 {
     private GameController _game = null!;
+    private TextureRect _titleBackdrop = null!;
     private Control _titleScreen = null!;
     private Control _dossierScreen = null!;
     private Control _sortieScreen = null!;
@@ -21,13 +22,15 @@ public partial class Main : Control
     public override void _Ready()
     {
         _game = GetNode<GameController>("GameController");
+        _titleBackdrop = GetNode<TextureRect>("TitleBackdrop");
 
         _titleScreen = GetNode<Control>("ScreenMargin/TitleScreen");
         _dossierScreen = GetNode<Control>("ScreenMargin/DossierMdfScreen");
         _sortieScreen = GetNode<Control>("ScreenMargin/SortieScreen");
         _debriefScreen = GetNode<Control>("ScreenMargin/DebriefScreen");
 
-        _sortieHeaderLabel = GetNode<Label>("ScreenMargin/DossierMdfScreen/SortieHeaderLabel");
+        var headerRow = GetNode<Control>("ScreenMargin/DossierMdfScreen/HeaderRow");
+        _sortieHeaderLabel = GetNode<Label>("ScreenMargin/DossierMdfScreen/HeaderRow/SortieHeaderLabel");
         _debriefSummaryLabel = GetNode<Label>("ScreenMargin/DebriefScreen/DebriefSummaryLabel");
         _nextOrRetryButton = GetNode<Button>("ScreenMargin/DebriefScreen/NextOrRetryButton");
 
@@ -36,7 +39,7 @@ public partial class Main : Control
 
         _ewGuide = new EwGuideCard();
         _dossierScreen.AddChild(_ewGuide);
-        _dossierScreen.MoveChild(_ewGuide, _sortieHeaderLabel.GetIndex() + 1);
+        _dossierScreen.MoveChild(_ewGuide, headerRow.GetIndex() + 1);
 
         _mdfEditor = new MdfEditorPanel();
         _dossierScreen.AddChild(_mdfEditor);
@@ -101,7 +104,9 @@ public partial class Main : Control
 
     private void ShowScreen(Control activeScreen)
     {
-        _titleScreen.Visible = activeScreen == _titleScreen;
+        bool onTitle = activeScreen == _titleScreen;
+        _titleBackdrop.Visible = onTitle;
+        _titleScreen.Visible = onTitle;
         _dossierScreen.Visible = activeScreen == _dossierScreen;
         _sortieScreen.Visible = activeScreen == _sortieScreen;
         _debriefScreen.Visible = activeScreen == _debriefScreen;
