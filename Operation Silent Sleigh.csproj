@@ -6,11 +6,20 @@
     <RootNamespace>OperationSilentSleigh</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="assets\Visuals\holiday_ops_backdrop.jpg" />
+    <Content Include="assets\Visuals\radar_emitter_icon.png" />
+    <Content Include="assets\Visuals\sleigh_jammer_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="assets\Audio\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\Icons\icon.svg" />
     <None Include="assets\Icons\icon.svg.import" />
+    <None Include="assets\Visuals\holiday_ops_backdrop.jpg.import" />
+    <None Include="assets\Visuals\radar_emitter_icon.png.import" />
+    <None Include="assets\Visuals\sleigh_jammer_icon.png.import" />
+    <None Include="README.md" />
     <None Include="scenes\DossierMdfView.tscn" />
     <None Include="scenes\Main.tscn" />
     <None Include="scenes\SortieMap.tscn" />
