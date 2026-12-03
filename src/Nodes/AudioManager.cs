@@ -35,6 +35,7 @@ public partial class AudioManager : Node
         CacheStream("jam_ok", "res://assets/Audio/jam_success.wav");
         CacheStream("hit", "res://assets/Audio/sleigh_hit.wav");
         CacheStream("debrief", "res://assets/Audio/sortie_complete.wav");
+        CacheStream("easter_egg", "res://assets/Audio/The_Midnight_Sleigh_Offensive.mp3");
     }
 
     public void PlayLoop(string key)

@@ -120,3 +120,11 @@ text = "Next Night"
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Back to Title"
+
+[node name="TitleEasterEggHotspot" type="Control" parent="." unique_id=918273645]
+layout_mode = 1
+anchor_left = 0.724
+anchor_top = 0.218
+anchor_right = 0.956
+anchor_bottom = 0.498
+mouse_default_cursor_shape = 2
