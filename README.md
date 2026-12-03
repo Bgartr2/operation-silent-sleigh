@@ -31,7 +31,7 @@ Santa needs to deliver presents to all the good children of North Korea. Sadly, 
 
 ## Launch From Unpacked Export
 1. Ensure executable is located next to data folder (ex. `data_Operation Silent Sleigh_windows_x86_64`).
-1. Ensure executable is located next to .pak file.
+1. Ensure executable is located next to .pck file.
 2. Run the executable.
 
 ## Known Issues & Limitations
