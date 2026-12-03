@@ -19,6 +19,9 @@ public partial class Main : Control
     private DebriefBreakdownPanel _debriefBreakdown = null!;
     private Label _debriefSummaryLabel = null!;
     private Button _nextOrRetryButton = null!;
+    private Control _easterEggHotspot = null!;
+    private bool _easterEggActive;
+
 
     public override void _Ready()
     {
@@ -32,6 +35,9 @@ public partial class Main : Control
         _dossierScreen = GetNode<Control>("ScreenMargin/DossierMdfScreen");
         _sortieScreen = GetNode<Control>("ScreenMargin/SortieScreen");
         _debriefScreen = GetNode<Control>("ScreenMargin/DebriefScreen");
+
+        _easterEggHotspot = GetNode<Control>("TitleEasterEggHotspot");
+        _easterEggHotspot.GuiInput += OnEasterEggGuiInput;
 
         var headerRow = GetNode<Control>("ScreenMargin/DossierMdfScreen/HeaderRow");
         _sortieHeaderLabel = GetNode<Label>("ScreenMargin/DossierMdfScreen/HeaderRow/SortieHeaderLabel");
@@ -117,18 +123,40 @@ public partial class Main : Control
     private void ShowScreen(Control activeScreen)
     {
         bool onTitle = activeScreen == _titleScreen;
+        if (!onTitle)
+            _easterEggActive = false;
+
         _titleBackdrop.Visible = onTitle;
+        _easterEggHotspot.Visible = onTitle;
         _titleScreen.Visible = onTitle;
         _dossierScreen.Visible = activeScreen == _dossierScreen;
         _sortieScreen.Visible = activeScreen == _sortieScreen;
         _debriefScreen.Visible = activeScreen == _debriefScreen;
 
-        if (onTitle || activeScreen == _dossierScreen)
+
+
+        if (onTitle)
+            _audio.PlayLoop(_easterEggActive ? "easter_egg" : "lab");
+        else if (activeScreen == _dossierScreen)
             _audio.PlayLoop("lab");
         else if (activeScreen == _sortieScreen)
             _audio.PlayLoop("sortie");
         else
             _audio.StopLoop();
+    }
+
+    private void OnEasterEggGuiInput(InputEvent @event)
+    {
+        if (!_titleScreen.Visible)
+            return;
+
+        if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed && mouseEvent.ButtonIndex == MouseButton.Left)
+        {
+            _easterEggActive = !_easterEggActive;
+            _audio.PlaySfx("upload");
+            _audio.PlayLoop(_easterEggActive ? "easter_egg" : "lab");
+            GetViewport().SetInputAsHandled();
+        }
     }
 
     private void OnStartPressed()

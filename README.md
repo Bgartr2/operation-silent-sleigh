@@ -4,7 +4,7 @@
 **Event:** 39 EWS Winter Gala — EW Game Hackathon
 
 ## Overview
-As a mission data programmer at **Sleigh-Wave Systems**, Santa's elves have contracted you to program the sleigh's Mission Data File (MDF) and radar jammer before Christmas Eve sorties. Each night presents a randomized dossier of threat emitters, radar modes, frequency bands, drop zones, and strict MDF memory and pod power budgets. Configure your jammer slots, launch the sortie, watch the engagements play out, and deliver as many presents as possible without getting shot down.
+Santa needs to deliver presents to all the good children of North Korea. Sadly, Kim Jong Un did not make the nice list and has set up systems to take Santa down and steal all his presents. Santa's elves have come up with a clever solution, they will attach a radar jammer to the sleigh so Santa can evade detection. But centuries of toy making has not prepared any of them to program mission data so they have contracted the task out to you, a mission data programmer at Sleigh-Wave Systems. Each night presents a randomized dossier of threat emitters, radar modes, frequency bands, drop zones, and strict MDF memory and pod power budgets. Configure your jammer slots, launch the sortie, watch the engagements play out, and deliver as many presents as possible without getting shot down.
 
 ## Technology Stack
 * **Engine:** Godot 4.7 (GL Compatibility renderer, canvas_items stretch mode)
@@ -25,8 +25,13 @@ As a mission data programmer at **Sleigh-Wave Systems**, Santa's elves have cont
 3. Build the C# solution (`Build > Build Project` in Godot or `dotnet build` from the project root) and press **Play (`F5`)** to run `scenes/Main.tscn`.
 4. *(Optional)* Export a standalone desktop build via Godot's **Project > Export** menu for your target OS.
 
-## Launch From Export
+## Launch From Packed Export
 1. Ensure executable is located next to data folder (ex. `data_Operation Silent Sleigh_windows_x86_64`).
+2. Run the executable.
+
+## Launch From Unpacked Export
+1. Ensure executable is located next to data folder (ex. `data_Operation Silent Sleigh_windows_x86_64`).
+1. Ensure executable is located next to .pak file.
 2. Run the executable.
 
 ## Known Issues & Limitations
