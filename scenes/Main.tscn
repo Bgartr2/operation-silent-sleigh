@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c4u0xopeornqj" path="res://src/Main.cs" id="1_elqb8"]
 [ext_resource type="Script" uid="uid://djx0wtxobbk2l" path="res://src/Nodes/GameController.cs" id="2_rvslj"]
-[ext_resource type="Texture2D" path="res://assets/Visuals/holiday_ops_backdrop.jpg" id="3_backdrop"]
-[ext_resource type="Texture2D" path="res://assets/Icons/sleigh_jammer_icon.png" id="4_sleigh_icon"]
+[ext_resource type="Texture2D" uid="uid://d2vjktm5i24a8" path="res://assets/Visuals/holiday_ops_backdrop.jpg" id="3_backdrop"]
+[ext_resource type="Texture2D" uid="uid://r608oqmoawg3" path="res://assets/Icons/sleigh_jammer_icon.png" id="4_sleigh_icon"]
 
 [node name="Main" type="Control" unique_id=817486939]
 layout_mode = 3

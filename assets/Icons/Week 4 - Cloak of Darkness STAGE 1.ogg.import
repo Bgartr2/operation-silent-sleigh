@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dha3v3jn5w5g6"
+path="res://.godot/imported/Week 4 - Cloak of Darkness STAGE 1.ogg-d44d30cd869dba0b2fe5e21562bff1cd.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Icons/Week 4 - Cloak of Darkness STAGE 1.ogg"
+dest_files=["res://.godot/imported/Week 4 - Cloak of Darkness STAGE 1.ogg-d44d30cd869dba0b2fe5e21562bff1cd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

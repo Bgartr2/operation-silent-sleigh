@@ -24,6 +24,7 @@ public partial class SortiePlaybackPanel : VBoxContainer
     private int _nextIndex;
     private double _elapsed;
     private bool _running;
+    private AudioManager? _audio;
 
     private sealed partial class RadarStripCanvas : Control
     {
@@ -214,6 +215,7 @@ public partial class SortiePlaybackPanel : VBoxContainer
         }
 
         var report = _engagements[_nextIndex];
+        _audio?.PlaySfx(report.Outcome == EngagementOutcome.JamEffective ? "jam_ok" : "hit");
         _canvas.ActiveThreatIndex = _nextIndex;
         _canvas.ResolvedCount = _nextIndex + 1;
         _canvas.SleighSurvived = _sleighSurvived || _nextIndex < _engagements.Count - 1;
@@ -251,5 +253,11 @@ public partial class SortiePlaybackPanel : VBoxContainer
         _canvas.SleighSurvived = _sleighSurvived;
         _canvas.QueueRedraw();
         EmitSignal(SignalName.PlaybackFinished);
+    }
+
+
+    public void SetAudio(AudioManager audio)
+    {
+        _audio = audio;
     }
 }

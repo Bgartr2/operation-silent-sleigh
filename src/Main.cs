@@ -5,6 +5,7 @@ namespace JammerInc.Game;
 public partial class Main : Control
 {
     private GameController _game = null!;
+    private AudioManager _audio = null!;
     private TextureRect _titleBackdrop = null!;
     private Control _titleScreen = null!;
     private Control _dossierScreen = null!;
@@ -23,6 +24,9 @@ public partial class Main : Control
     {
         _game = GetNode<GameController>("GameController");
         _titleBackdrop = GetNode<TextureRect>("TitleBackdrop");
+
+        _audio = new AudioManager();
+        AddChild(_audio);
 
         _titleScreen = GetNode<Control>("ScreenMargin/TitleScreen");
         _dossierScreen = GetNode<Control>("ScreenMargin/DossierMdfScreen");
@@ -46,6 +50,7 @@ public partial class Main : Control
         _dossierScreen.MoveChild(_mdfEditor, launchButton.GetIndex());
 
         _sortiePlayback = new SortiePlaybackPanel();
+        _sortiePlayback.SetAudio(_audio);
         _sortieScreen.AddChild(_sortiePlayback);
         _sortieScreen.MoveChild(_sortiePlayback, finishSimButton.GetIndex());
         _sortiePlayback.PlaybackFinished += OnFinishSimPressed;
@@ -74,6 +79,13 @@ public partial class Main : Control
     {
         if (@event is not InputEventKey keyEvent || !keyEvent.Pressed || keyEvent.IsEcho())
             return;
+
+        if (keyEvent.Keycode == Key.M)
+        {
+            _audio.ToggleMute();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
 
         bool isAccept = keyEvent.Keycode is Key.Enter or Key.KpEnter or Key.Space;
 
@@ -110,10 +122,18 @@ public partial class Main : Control
         _dossierScreen.Visible = activeScreen == _dossierScreen;
         _sortieScreen.Visible = activeScreen == _sortieScreen;
         _debriefScreen.Visible = activeScreen == _debriefScreen;
+
+        if (onTitle || activeScreen == _dossierScreen)
+            _audio.PlayLoop("lab");
+        else if (activeScreen == _sortieScreen)
+            _audio.PlayLoop("sortie");
+        else
+            _audio.StopLoop();
     }
 
     private void OnStartPressed()
     {
+        _audio.PlaySfx("upload");
         _game.StartNewCampaign();
     }
 
@@ -144,6 +164,7 @@ public partial class Main : Control
     {
         if (_game.TryLaunchSortie(out string status))
         {
+            _audio.PlaySfx("upload");
             if (_game.CurrentDossier is not null && _game.LastResult is not null)
             {
                 _sortiePlayback.StartPlayback(_game.CurrentDossier, _game.LastResult);
@@ -158,6 +179,7 @@ public partial class Main : Control
 
     private void OnFinishSimPressed()
     {
+        _audio.PlaySfx("debrief");
         if (_game.CurrentDossier is not null && _game.LastResult is not null)
         {
             _debriefBreakdown.Bind(_game.CurrentDossier, _game.LastResult);
