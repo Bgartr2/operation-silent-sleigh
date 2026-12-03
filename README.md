@@ -25,8 +25,13 @@ As a mission data programmer at **Sleigh-Wave Systems**, Santa's elves have cont
 3. Build the C# solution (`Build > Build Project` in Godot or `dotnet build` from the project root) and press **Play (`F5`)** to run `scenes/Main.tscn`.
 4. *(Optional)* Export a standalone desktop build via Godot's **Project > Export** menu for your target OS.
 
-## Launch From Export
+## Launch From Packed Export
 1. Ensure executable is located next to data folder (ex. `data_Operation Silent Sleigh_windows_x86_64`).
+2. Run the executable.
+
+## Launch From Unpacked Export
+1. Ensure executable is located next to data folder (ex. `data_Operation Silent Sleigh_windows_x86_64`).
+1. Ensure executable is located next to .pak file.
 2. Run the executable.
 
 ## Known Issues & Limitations
