@@ -1,6 +1,6 @@
 # Operation Silent Sleigh
 
-**Team / Developer:** [Your Team or Name]  
+**Team / Developer:** Barry Gartrell 
 **Event:** 39 EWS Winter Gala — EW Game Hackathon
 
 ## Overview
@@ -17,6 +17,7 @@ As a mission data programmer at **Sleigh-Wave Systems**, Santa's elves have cont
   * `Enter` / `Space`: Start campaign from Title, or advance/restart from Debrief
   * `Enter`: Upload MDF & launch sortie from Dossier screen
   * `Esc`: Return to Title from Debrief
+  * `M`: Mute/Unmute
 
 ## Setup & Launch Instructions
 1. Install **Godot 4.7 (.NET edition)** and the **.NET 8.0 SDK**.
@@ -24,10 +25,14 @@ As a mission data programmer at **Sleigh-Wave Systems**, Santa's elves have cont
 3. Build the C# solution (`Build > Build Project` in Godot or `dotnet build` from the project root) and press **Play (`F5`)** to run `scenes/Main.tscn`.
 4. *(Optional)* Export a standalone desktop build via Godot's **Project > Export** menu for your target OS.
 
+## Launch From Export
+1. Ensure executable is located next to data folder (ex. `data_Operation Silent Sleigh_windows_x86_64`).
+2. Run the executable.
+
 ## Known Issues & Limitations
 * Dynamic UI panels (`EwGuideCard`, `MdfEditorPanel`, `SortiePlaybackPanel`, `DebriefBreakdownPanel`) are constructed programmatically in C# rather than laid out inside dedicated `.tscn` sub-scenes, so long lists on smaller laptop resolutions may benefit from scrolling or window resizing.
-* Sound effects under `assets/Audio/` are still a placeholder folder and not yet wired to gameplay events.
 
 ## Asset & AI Attribution
 * **Code & Scenes:** Written in C# and Godot scene files; AI assistance was used during development to scaffold and refine code and documentation, and all changes were reviewed in the project.
-* **Icons & Visuals:** Uses project icon assets (`assets/Icons/icon.svg`) and procedural 2D UI/radar rendering. No proprietary or unlicensed third-party assets are included.
+* **Icons & Visuals:** Uses project icon assets (`assets/Icons/icon.svg`) and procedural 2D UI/radar rendering. No proprietary or unlicensed third-party assets are included. Images are AI generated and then edited for fidelity.
+* **Audio Tracks:** Files are sorced from https://willosuna.itch.io royalty free christmas sfx pack.
