@@ -20,8 +20,6 @@
     <None Include="assets\Visuals\radar_emitter_icon.png.import" />
     <None Include="assets\Visuals\sleigh_jammer_icon.png.import" />
     <None Include="README.md" />
-    <None Include="scenes\DossierMdfView.tscn" />
     <None Include="scenes\Main.tscn" />
-    <None Include="scenes\SortieMap.tscn" />
   </ItemGroup>
 </Project>
